@@ -28,7 +28,7 @@ cargo run --release -- diff examples/http-rates/http-rate-good.log \
 
 ## In the browser
 
-In [the web app](https://antonsoo.github.io/logdelta/), choose **HTTP: a known error
+In [the web app](https://anthonymerx.github.io/logdelta/), choose **HTTP: a known error
 becomes common**. It loads the captured logs, watches `/http/status` within
 `/route`, and enables **Compare rates of known values** with a five-point minimum.
 For your own logs, select the fields and grouping keys, enable that checkbox,

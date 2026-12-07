@@ -5,7 +5,7 @@
 [![crates.io](https://img.shields.io/crates/v/logdelta)](https://crates.io/crates/logdelta)
 [![docs.rs](https://img.shields.io/docsrs/logdelta)](https://docs.rs/logdelta)
 [![License: MIT](https://img.shields.io/badge/license-MIT-blue.svg)](LICENSE)
-[![Live demo](https://img.shields.io/badge/live%20demo-antonsoo.github.io%2Flogdelta-c2185b)](https://antonsoo.github.io/logdelta/)
+[![Live demo](https://img.shields.io/badge/live%20demo-anthonymerx.github.io%2Flogdelta-c2185b)](https://anthonymerx.github.io/logdelta/)
 
 When a CI job or a deploy fails, the useful question is "what happened in this run that
 didn't happen in the good one?" Plain `diff` can't answer it: timestamps, PIDs, durations,
@@ -59,7 +59,7 @@ What 0.3.4 got wrong, and where it was found:
 - Apache's error-log timestamp, `[Sun Dec 04 04:47:44 2005]`, was not masked, nor the access
   log's `04/Dec/2005:04:47:44 +0000`. (Loghub.)
 
-**[Try it in the browser →](https://antonsoo.github.io/logdelta/)** Paste two logs, or load one of
+**[Try it in the browser →](https://anthonymerx.github.io/logdelta/)** Paste two logs, or load one of
 the examples below. The page runs this crate's library compiled to WebAssembly, so the findings are
 the CLI's, computed in your tab; nothing is uploaded, and the page's Content-Security-Policy
 (`connect-src 'self'`) has the browser enforce that. See [Web demo](#web-demo).
@@ -68,14 +68,14 @@ the CLI's, computed in your tab; nothing is uploaded, and the page's Content-Sec
 
 ```console
 $ cargo install logdelta
-$ git clone https://github.com/antonsoo/logdelta && cd logdelta
+$ git clone https://github.com/anthonymerx/logdelta && cd logdelta
 $ logdelta diff examples/large/baseline-{1,2,3}.log --target examples/large/target-failure.log
 ```
 
 That last command, against the synthetic fixtures committed in this repo, is exactly what
 produced the screenshot above — no setup needed, just try it. `cargo install logdelta`
 builds the crate from [crates.io](https://crates.io/crates/logdelta) (Rust 1.85 or newer).
-Each [GitHub release](https://github.com/antonsoo/logdelta/releases) also carries a static
+Each [GitHub release](https://github.com/anthonymerx/logdelta/releases) also carries a static
 Linux x86-64 binary, `logdelta-x86_64-unknown-linux-musl.tar.gz`, with its SHA-256.
 
 `logdelta diff` exits 0 when it finds nothing significant, 1 when it reports a finding, and 2
@@ -272,7 +272,7 @@ incomplete; ordinary unambiguous JSON keeps its existing normalization.
 
 <p align="center"><img src="docs/assets/web-demo.png" width="820" alt="The logdelta web demo on the three-baseline CI example: 18,350 baseline lines to 6,042 target lines, 16 templates, 5 findings (8 before grouping), printed on greenbar paper: a new circuit-breaker line, a new structured error event with its UUID masked, a block of four new traceback lines shown as the target reads there, the failing test's status flip, and a gone health check for the one instance that stopped, with the baseline line it stands for"></p>
 
-[antonsoo.github.io/logdelta](https://antonsoo.github.io/logdelta/) is a static page in `web/`.
+[anthonymerx.github.io/logdelta](https://anthonymerx.github.io/logdelta/) is a static page in `web/`.
 `web/wasm` wraps the library in a small C ABI (a JSON request in, the `diff` JSON out, no
 wasm-bindgen), `cargo build --target wasm32-unknown-unknown` compiles it, and a Web Worker runs
 it off the main thread. It is the same masking, mining and scoring code as the CLI: on the
@@ -616,7 +616,7 @@ light/dark accessibility, Content-Security-Policy violations and off-origin requ
 An isolated two-build fixture leaves the old fixed-name engine in the real browser cache
 and checks that the next production build runs its own fingerprinted module. It changes
 only a harmless WebAssembly custom section; the algorithm and ABI remain identical.
-To exercise the deployed page, set `LOGDELTA_BASE_URL=https://antonsoo.github.io/logdelta/`
+To exercise the deployed page, set `LOGDELTA_BASE_URL=https://anthonymerx.github.io/logdelta/`
 when running the browser suite. The local two-build fixture is skipped in that mode.
 `npm run verify:hosted` compares every deployed file to the current production build by
 SHA-256 and checks that the page retains its production CSP and fingerprinted engine.
@@ -639,4 +639,4 @@ See [`CONTRIBUTING.md`](CONTRIBUTING.md).
 
 ---
 
-<sub>Part of [Officina](https://antonsoo.github.io/officina/), a set of small open-source tools by [Anthony Mercer](https://github.com/antonsoo).</sub>
+<sub>Part of [Officina](https://anthonymerx.github.io/officina/), a set of small open-source tools by [Anthony Mercer](https://github.com/anthonymerx).</sub>

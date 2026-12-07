@@ -1,7 +1,7 @@
 # Recipe: diff a failed job against the last successful run (GitHub Actions)
 
 **This is a worked example, not a published action.** Copy the parts you need into your own
-workflow; there is no `antonsoo/logdelta-action` to reference. It also assumes a
+workflow; there is no `anthonymerx/logdelta-action` to reference. It also assumes a
 `logdelta` release with prebuilt binaries exists. None does yet, so swap the
 `curl .../releases/latest` line below for `cargo install logdelta`.
 
@@ -46,7 +46,7 @@ jobs:
 
           gh run view "${BASELINE_RUN_ID}" --log > baseline.log
 
-          curl -fsSL "https://github.com/antonsoo/logdelta/releases/latest/download/logdelta-x86_64-unknown-linux-musl.tar.gz" \
+          curl -fsSL "https://github.com/anthonymerx/logdelta/releases/latest/download/logdelta-x86_64-unknown-linux-musl.tar.gz" \
             | tar xz -C /usr/local/bin logdelta
 
           logdelta diff baseline.log --target current.log --markdown \

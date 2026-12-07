@@ -1,7 +1,7 @@
 # Contributing
 
 ```console
-$ git clone https://github.com/antonsoo/logdelta
+$ git clone https://github.com/anthonymerx/logdelta
 $ cd logdelta
 $ cargo test
 ```

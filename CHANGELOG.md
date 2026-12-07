@@ -468,7 +468,7 @@ crates.io and this release on the same files.
 
 ### Added
 
-- A browser demo at <https://antonsoo.github.io/logdelta/> (`web/`): this crate's library
+- A browser demo at <https://anthonymerx.github.io/logdelta/> (`web/`): this crate's library
   compiled to `wasm32-unknown-unknown` through a small C-ABI wrapper crate (`web/wasm`, no
   wasm-bindgen), run in a Web Worker. Paste, open, or drop baseline and target logs (`.gz`
   included), or load the bundled synthetic examples (a pytest pass/fail pair, a Kubernetes
