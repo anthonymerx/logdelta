@@ -221,5 +221,5 @@ report into the manifest.
 [`results.json`](results.json) has every case under each label.
 
 The same builds, read for their JUnit reports rather than their logs, are the
-subject of a [study in flakemap](https://github.com/antonsoo/flakemap/tree/main/studies/kubernetes-ci):
+subject of a [study in flakemap](https://github.com/anthonymerx/flakemap/tree/main/studies/kubernetes-ci):
 which tests failed, how often, and which had stopped.
